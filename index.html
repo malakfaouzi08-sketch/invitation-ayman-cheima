@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon Classeur — L1 Informatique</title>
+<style>
+:root{--bg:#14161f;--card:#1b1e2b;--side:#101219;--line:#2b3042;--text:#eceef6;--muted:#9aa1b8;--a:#7aa2ff;--b:#b78bff;--on:#10131c;box-sizing:border-box}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,serif;margin:.2em 0 .5em;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);border:0;border-radius:9px;padding:.5em .9em;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.95)}
+button.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+button.m{display:block;width:100%;text-align:left;margin:.25rem 0;background:transparent;color:var(--text);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.5em .7em;width:100%}
+label{display:block;margin:.6rem 0;color:var(--muted);font-size:13px}
+#app{display:grid;grid-template-columns:var(--sw,258px) 1fr;height:100%;padding-bottom:46px}
+body.sc{--sw:72px}
+aside{background:var(--side);border-right:1px solid var(--line);padding:.8rem .5rem;overflow:auto;display:flex;flex-direction:column;gap:2px}
+aside .n{display:flex;gap:.7rem;align-items:center;padding:.6rem .7rem;border-radius:10px;cursor:pointer;white-space:nowrap;color:var(--muted)}
+aside .n:hover,aside .n.on{background:var(--card);color:var(--text)}
+aside .n b{font-weight:400;min-width:1.4em;text-align:center}
+body.sc aside .n span,body.sc .foot span{display:none}
+.foot{margin-top:auto;padding:.7rem;color:var(--muted);font-size:13px}
+.flame{display:inline-block;animation:fl 1.2s ease-in-out infinite}
+@keyframes fl{50%{transform:scale(1.2) rotate(-6deg)}}
+main{overflow:auto;padding:1rem 1.4rem 4rem}
+.top{display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:5}
+.top input{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.6rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.sc2{cursor:pointer;transition:transform .15s,border-color .15s;margin:0}
+.sc2:hover{transform:translateY(-3px);border-color:var(--a)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:.6rem 0}
+.tabs a{padding:.45rem .9rem;border-radius:10px 10px 0 0;cursor:pointer;color:var(--muted);background:var(--side)}
+.tabs a.on{background:var(--a);color:var(--on)}
+.tb{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+#bc a{color:var(--a);cursor:pointer}
+.it{display:flex;gap:.7rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.4rem 0}
+.it .t{flex:1;min-width:0}
+.it .t small{color:var(--muted);display:block}
+.fo{cursor:pointer}
+.fo:hover{border-color:var(--a)}
+.bd{font-size:12px;border:1px solid var(--a);color:var(--a);border-radius:20px;padding:0 .6em}
+.ok{opacity:.6}
+.empty,.muted{color:var(--muted)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;width:min(520px,92vw)}
+dialog::backdrop{background:#0008}
+dialog .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.8rem}
+#rd{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#rd .h{display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+#rd .h h3{flex:1;margin:0}
+#rd iframe{flex:1;border:0;background:#fff}
+#rd .tx{flex:1;overflow:auto;padding:1rem 1.4rem;white-space:pre-wrap;max-width:80ch;margin:auto}
+#pg{position:fixed;left:0;right:0;bottom:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line);display:flex;gap:.8rem;align-items:center;z-index:10}
+#pg .bar{flex:1}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--card);border:1px solid var(--a);border-radius:12px;padding:.6rem 1rem;display:none;gap:.8rem;align-items:center;z-index:30}
+.cf{position:fixed;top:-20px;font-size:22px;animation:cf 1.6s ease-in forwards;z-index:40;pointer-events:none}
+@keyframes cf{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.xp{position:fixed;right:24px;top:70px;color:var(--a);font-weight:700;animation:up 1.2s forwards;z-index:40}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.bg{display:inline-block;margin:.2rem;padding:.3rem .7rem;border-radius:20px;border:1px solid var(--a)}
+.bg.off{filter:grayscale(1);opacity:.4}
+@media(max-width:700px){#app{--sw:72px}.top .hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{aside,.top,#pg,.tb,.tabs{display:none}#app{display:block}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side"></aside>
+<main>
+<div class="top"><button class="g" data-a="tog" title="Réduire le menu">☰</button><input id="q" type="search" placeholder="Rechercher un cours, un titre, une matière…"><button id="sv" data-a="backup">💾 Sauvegarder</button></div>
+<div id="v"></div>
+</main>
+</div>
+<div id="pg"><span class="muted">Progression</span><div class="bar"><i id="pgb" style="width:0"></i></div><b id="pgt">0 %</b></div>
+<div id="toast"></div>
+<dialog id="dlg"></dialog>
+<div id="rd" hidden></div>
+<script>
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const EMBED=null/*E*/;
+const KEY='classeur_l1_v2';
+const $=s=>document.querySelector(s);
+const escapeHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const FULL=['Cours','Apprendre','TD','TP','CC','CT','Jeux & QCM'],NOTP=FULL.filter(t=>t!=='TP'),SHORT=['Cours','Apprendre','TD','Jeux & QCM'];
+const SUBJ=[
+['UE11','Algo et Programmation',1,FULL],['UE12','Maths pour l’info',1,NOTP],['UE13','Archi et Système',1,FULL],['E11','Anglais',1,NOTP],['M11','Mathématiques',1,NOTP],['PPE','Projet Personnel Étudiant',1,SHORT],['RDoc','Recherche Documentaire',1,SHORT],
+['E21','Anglais',2,NOTP],['M21','Matière à préciser',2,NOTP],['U21','Algo et Programmation',2,FULL],['UE22','Maths pour l’info',2,NOTP],['UE23','Archi et Système',2,FULL]
+].map(a=>({id:a[0],name:a[1],sem:a[2],tabs:a[3]}));
+const CATS=['Cours','Résumé','Exercice','Fiche','Autre'];
+const MOT=['Un petit bloc de travail vaut mieux qu’une grande résolution.','Chaque cours terminé te rapproche de l’examen.','La régularité bat l’intensité.','Une erreur comprise est une erreur de moins.'];
+function mk(k,n,h,m,o){o=o||0;const d=m==='d',c=m==='c';const L=d?[9,13,7,20,94,66]:c?[20,26,15,32,95,75]:[96,100,92,86,18,40],s=d?30:c?50:55,al=d?62:c?65:52;
+return{k,n,v:{'--bg':`hsl(${h} ${s}% ${L[0]}%)`,'--card':`hsl(${h} ${s}% ${L[1]}%)`,'--side':`hsl(${h} ${s}% ${L[2]}%)`,'--line':`hsl(${h} ${s}% ${L[3]}%)`,'--text':`hsl(${h} 20% ${L[4]}%)`,'--muted':`hsl(${h} 15% ${L[5]}%)`,'--a':`hsl(${h+o} 80% ${al}%)`,'--b':`hsl(${h+o+40} 80% ${al}%)`,'--on':al>=58?'hsl(0 0% 8%)':'#fff'}}}
+const THEMES=[mk('dark','Sombre',230,'d'),mk('bleu-nuit','Bleu nuit',225,'d',10),mk('violet-sombre','Violet sombre',270,'d'),mk('vert-foret','Vert forêt',150,'d'),mk('cyberpunk','Cyberpunk',310,'d',30),mk('bleu-ocean','Bleu océan',200,'c'),mk('rose-bonbon','Rose bonbon',330,'c'),mk('orange-coucher','Orange coucher',20,'c'),mk('light','Clair',210,'p'),mk('lavande-pastel','Lavande pastel',265,'p'),mk('menthe-pastel','Menthe pastel',160,'p'),mk('creme','Crème',40,'p')];
+function applyTheme(){let k=S.theme;if(k==='auto')k=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';const t=THEMES.find(x=>x.k===k)||THEMES[0];for(const p in t.v)document.documentElement.style.setProperty(p,t.v[p])}
+function defaults(){const id=uid();return{xp:0,days:[],theme:'auto',side:0,saved:0,dl:0,last:null,folders:[{id:uid(),subj:'E11',tab:'Cours',parentId:null,name:'Chapitre 1 — Vocabulaire technique'},{id:uid(),subj:'E11',tab:'Cours',parentId:null,name:'Chapitre 2 — Verbes irréguliers'}],files:[],trash:[]}}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(EMBED&&(!s||(EMBED.saved||0)>(s.saved||0)))s=EMBED;
+const o=Object.assign(defaults(),s||{});const lim=Date.now()-30*864e5;o.trash=o.trash.filter(t=>t.date>lim);return o}
+let S=load(),view='dash',subj=null,tab=null,cf=null,prev='dash';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Stockage plein : télécharge une sauvegarde puis supprime des éléments.')}}
+function save(){S.saved=Date.now();persist();updBtn();updProg()}
+function updBtn(){$('#sv').textContent=S.saved>S.dl?'Sauvegarder ●':'Sauvegardé ✓'}
+function updProg(){const n=S.files.length,d=S.files.filter(f=>f.done).length,p=n?Math.round(d/n*100):0;$('#pgb').style.width=p+'%';$('#pgt').textContent=p+' %'}
+addEventListener('beforeunload',e=>{if(S.saved>S.dl){e.preventDefault();e.returnValue=''}});
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function backup(){S.saved=Date.now();S.dl=S.saved;persist();const j=JSON.stringify(S).replace(/</g,'\\u003c');dl('mon-classeur-'+today()+'.html',SRC.replace(/const EMBED=[\s\S]*?\/\*E\*\/;/,()=>'const EMBED='+j+'/*E*/;'),'text/html');updBtn()}
+let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML='<span>'+escapeHtml(msg)+'</span>'+(undo?'<button data-a="undo" data-id="'+escapeHtml(undo)+'">↩️ Annuler</button>':'');t.style.display='flex';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',7000)}
+function confetti(){for(let i=0;i<24;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','✨','⭐','🎊'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2200)}}
+function lvl(){return Math.floor(S.xp/100)+1}
+function addXp(n){const l=lvl();S.xp+=n;const s=document.createElement('div');s.className='xp';s.textContent='+'+n+' XP';document.body.appendChild(s);setTimeout(()=>s.remove(),1300);if(lvl()>l)confetti()}
+function streak(){let n=0;const d=new Date();if(!S.days.includes(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function ask(title,fields,ok){const d=$('#dlg');d.innerHTML='<form method="dialog"><h3>'+escapeHtml(title)+'</h3>'+fields.map(f=>'<label>'+escapeHtml(f.l)+(f.t==='area'?'<textarea name="'+f.k+'" rows="8">'+escapeHtml(f.v)+'</textarea>':f.t==='sel'?'<select name="'+f.k+'">'+f.o.map(o=>'<option value="'+escapeHtml(o[0])+'"'+(String(o[0])===String(f.v)?' selected':'')+'>'+escapeHtml(o[1])+'</option>').join('')+'</select>':'<input name="'+f.k+'" value="'+escapeHtml(f.v)+'">')+'</label>').join('')+'<div class="row"><button value="x" class="g">Annuler</button><button value="ok">OK</button></div></form>';
+d.showModal();d.querySelector('form').onsubmit=e=>{if(e.submitter&&e.submitter.value==='ok'){const fd=new FormData(e.target),o={};fields.forEach(f=>o[f.k]=fd.get(f.k));ok(o)}}}
+function menu(title,items){const d=$('#dlg');d.innerHTML='<form method="dialog"><h3>'+escapeHtml(title)+'</h3>'+items.map((it,i)=>'<button value="'+i+'" class="m">'+it[0]+'</button>').join('')+'<div class="row"><button value="x" class="g">Fermer</button></div></form>';d.showModal();d.querySelector('form').onsubmit=e=>{const v=e.submitter&&e.submitter.value;if(v&&v!=='x')setTimeout(items[+v][1],0)}}
+const same=(a,b)=>String(a==null?'':a)===String(b==null?'':b);
+const fById=id=>S.folders.find(f=>String(f.id)===String(id)),flById=id=>S.files.find(f=>String(f.id)===String(id));
+function desc(id){const r=[String(id)];let ch=true;while(ch){ch=false;S.folders.forEach(f=>{if(f.parentId&&r.includes(String(f.parentId))&&!r.includes(String(f.id))){r.push(String(f.id));ch=true}})}return r}
+function path(f){const p=[];let c=f;while(c){p.unshift(c.name);c=c.parentId?fById(c.parentId):null}return p.join(' / ')}
+function renderSide(){const it=[['dash','🏠','Tableau de bord'],['subjects','📚','Matières & cours'],['quiz','❓','Quiz & entraînement'],['errs','📕','Journal d’erreurs'],['cards','🃏','Cartes mémoire'],['aud','🎙️','Studio Audio & Cours'],['py','🐍','Labo Python'],['focus','⏱️','Concentration'],['grades','📊','Notes & moyennes'],['exams','📅','Planning examens'],['imp','📥','Importer un module IA'],['gen','✨','Créer avec IA'],['trash','🗑️','Corbeille'+(S.trash.length?' ('+S.trash.length+')':'')],['settings','🎨','Paramètres & thèmes']];
+$('#side').innerHTML=it.map(a=>'<div class="n'+(view===a[0]||(view==='subj'&&a[0]==='subjects')?' on':'')+'" data-a="nav" data-id="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>').join('')+'<div class="foot"><span class="flame">🔥</span> <span>'+streak()+' j · Niveau '+lvl()+'</span></div>';document.body.classList.toggle('sc',!!S.side)}
+function render(){renderSide();const v=$('#v');
+if(view==='dash'){const done=S.files.filter(f=>f.done).length,favs=S.files.filter(f=>f.fav),lf=S.last&&flById(S.last);
+const B=[['🎯','Premier cours terminé',done>=1],['📘','5 cours terminés',done>=5],['🔥','3 jours d’affilée',streak()>=3],['🏆','Niveau 5',lvl()>=5],['📅','7 jours d’affilée',streak()>=7],['💯','Quiz sans faute',!!S.perfect],['⏱️','1re session de concentration',S.fo&&S.fo.s>=1],['🃏','10 cartes',(S.cards||[]).length>=10],['📊','Une note saisie',(S.grades||[]).length>0],['🗓️','Un examen planifié',(S.exams||[]).length>0],['🎙️','Un cours enregistré',(S.aud||[]).some(a=>a.fid)]];
+v.innerHTML='<h1>Bonjour 👋</h1><p class="muted">'+MOT[new Date().getDate()%MOT.length]+'</p><div class="card"><b>Niveau '+lvl()+'</b> · '+S.xp+' XP<div class="bar" style="margin:.5rem 0"><i style="width:'+(S.xp%100)+'%"></i></div><span class="flame">🔥</span> Série : '+streak()+' jour(s)</div><div class="card"><b>Badges</b><br>'+B.map(b=>'<span class="bg'+(b[2]?'':' off')+'" title="'+b[1]+'">'+b[0]+' '+b[1]+'</span>').join('')+'</div>'+(lf?'<div class="card"><button data-a="open" data-id="'+escapeHtml(lf.id)+'">Reprendre : '+escapeHtml(lf.title)+'</button></div>':'')+'<div class="card"><b>⭐ Favoris</b>'+(favs.length?favs.map(f=>'<div><a style="color:var(--a);cursor:pointer" data-a="open" data-id="'+escapeHtml(f.id)+'">'+escapeHtml(f.title)+'</a> <span class="muted">'+escapeHtml(f.subj)+'</span></div>').join(''):'<p class="muted">Aucun favori pour le moment.</p>')+'</div>'}
+else if(view==='subjects'){v.innerHTML=[1,2].map(s=>'<h2>Semestre '+s+'</h2><div class="grid">'+SUBJ.filter(x=>x.sem===s).map(x=>{const fl=S.files.filter(f=>f.subj===x.id),d=fl.filter(f=>f.done).length;return'<div class="card sc2" data-a="subj" data-id="'+x.id+'"><b>'+x.id+'</b><div>'+escapeHtml(x.name)+'</div><div class="bar" style="margin:.5rem 0"><i style="width:'+(fl.length?d/fl.length*100:0)+'%"></i></div><small class="muted">'+d+'/'+fl.length+' terminé(s)</small></div>'}).join('')+'</div>').join('')}
+else if(view==='subj'){const s=SUBJ.find(x=>x.id===subj);v.innerHTML='<button class="g" data-a="nav" data-id="subjects">⬅ Matières</button><h2>'+s.id+' — '+escapeHtml(s.name)+'</h2><div class="tabs">'+s.tabs.map((t,i)=>'<a class="'+(t===tab?'on':'')+'" data-a="tab" data-id="'+i+'">'+escapeHtml(t)+'</a>').join('')+'</div><div class="tb"><button id="back" class="g" data-a="back">⬅ Retour</button><span id="bc"></span><span style="flex:1"></span><button data-a="nf">📁 + Dossier</button><button data-a="nfi">📄 + Fichier</button></div><div id="exp"></div>';renderExplorer()}
+else if(view==='trash'){v.innerHTML='<h2>🗑️ Corbeille</h2><p class="muted">Les éléments sont supprimés définitivement après 30 jours.</p>'+(S.trash.length?'<button class="g" data-a="empty">Vider la corbeille</button>':'<p class="empty">La corbeille est vide.</p>')+S.trash.map(t=>'<div class="it"><div class="t"><b>'+(t.type==='folder'?'📁 ':'📄 ')+escapeHtml(t.title)+'</b><small>'+new Date(t.date).toLocaleString('fr-FR')+(t.type==='folder'?' · '+t.folders.length+' dossier(s), '+t.files.length+' fichier(s)':'')+'</small></div><button data-a="restore" data-id="'+t.id+'">♻️ Restaurer</button><button class="g" data-a="purge" data-id="'+t.id+'">❌</button></div>').join('')}
+else if(view==='settings'){v.innerHTML='<h2>Paramètres</h2><div class="card"><label>Thème<select id="th"><option value="auto">Automatique</option>'+THEMES.map(t=>'<option value="'+t.k+'"'+(S.theme===t.k?' selected':'')+'>'+t.n+'</option>').join('')+'</select></label></div><div class="card"><button data-a="expj">Copie de secours (.json)</button> <button class="g" data-a="impj">Importer un .json</button> <input id="fi" type="file" accept=".json" hidden></div><div class="card"><button class="g" data-a="wipe">Effacer toutes mes données</button></div>';
+$('#th').onchange=e=>{S.theme=e.target.value;applyTheme();save()};$('#fi').onchange=e=>{const r=new FileReader();r.onload=()=>{try{S=Object.assign(defaults(),JSON.parse(r.result));save();applyTheme();render();toast('Données importées.')}catch(x){toast('Fichier invalide.')}};r.readAsText(e.target.files[0])}}
+else if(view==='search'){const k=q.toLowerCase(),r=S.files.filter(f=>(f.title+' '+f.content).toLowerCase().includes(k)),sj=SUBJ.filter(x=>(x.id+' '+x.name).toLowerCase().includes(k));
+v.innerHTML='<h2>Résultats pour « '+escapeHtml(q)+' »</h2>'+sj.map(x=>'<div class="it fo" data-a="subj" data-id="'+x.id+'"><b>'+x.id+'</b> '+escapeHtml(x.name)+'</div>').join('')+r.map(f=>'<div class="it"><div class="t"><b>'+escapeHtml(f.title)+'</b><small>'+escapeHtml(f.subj+' · '+f.tab)+'</small></div><button data-a="open" data-id="'+escapeHtml(f.id)+'">Ouvrir →</button></div>').join('')+(sj.length+r.length?'':'<p class="empty">Aucun résultat.</p>')}
+}
+function renderExplorer(){const el=$('#exp');if(!el)return;if(cf&&!fById(cf))cf=null;
+const ch=[];let c=cf;while(c){const f=fById(c);if(!f)break;ch.unshift(f);c=f.parentId}
+$('#bc').innerHTML='<a data-a="bc" data-id="">'+escapeHtml(tab)+'</a>'+ch.map(f=>' / <a data-a="bc" data-id="'+escapeHtml(f.id)+'">'+escapeHtml(f.name)+'</a>').join('');
+$('#back').style.display=cf?'':'none';
+const fo=S.folders.filter(f=>f.subj===subj&&f.tab===tab&&same(f.parentId,cf)),fi=S.files.filter(f=>f.subj===subj&&f.tab===tab&&same(f.folderId,cf));
+el.innerHTML=(fo.length+fi.length?'':'<p class="empty">Ce dossier est vide. Crée un dossier ou un fichier avec les boutons ci-dessus.</p>')+
+fo.map(f=>'<div class="it fo" data-a="bc" data-id="'+escapeHtml(f.id)+'" data-ctx="fmenu"><span>📁</span><div class="t"><b>'+escapeHtml(f.name)+'</b></div><button class="g" data-a="fmenu" data-id="'+escapeHtml(f.id)+'">⋮</button></div>').join('')+
+fi.map(f=>'<div class="it'+(f.done?' ok':'')+'" data-ctx="fimenu" data-id="'+escapeHtml(f.id)+'"><span class="bd">'+escapeHtml(f.cat)+'</span><div class="t"><b>'+escapeHtml(f.title)+'</b><small>'+new Date(f.date).toLocaleDateString('fr-FR')+(f.video?' · 📎':'')+'</small></div><button class="g" data-a="done" data-id="'+escapeHtml(f.id)+'">'+(f.done?'✓ Terminé':'Terminer')+'</button><button class="g" data-a="fav" data-id="'+escapeHtml(f.id)+'">'+(f.fav?'⭐':'☆')+'</button><button data-a="open" data-id="'+escapeHtml(f.id)+'">Ouvrir →</button><button class="g" data-a="fimenu" data-id="'+escapeHtml(f.id)+'">⋮</button></div>').join('')}
+function moveTargets(ex){const l=[['','📂 Racine']];S.folders.filter(f=>f.subj===subj&&f.tab===tab&&!(ex||[]).includes(String(f.id))).forEach(f=>l.push([f.id,'📁 '+path(f)]));return l}
+function addFile(o){S.files.push({id:uid(),subj,tab,folderId:cf,title:o.title||'Sans titre',cat:o.cat,video:o.video,content:o.content,date:Date.now(),done:false,fav:false});save();renderExplorer()}
+function fileForm(f,ok){ask(f?'Modifier le contenu':'Nouveau fichier',[{k:'title',l:'Titre',v:f?f.title:''},{k:'cat',l:'Catégorie',t:'sel',o:CATS.map(c=>[c,c]),v:f?f.cat:'Cours'},{k:'video',l:'Lien vidéo (facultatif)',v:f?f.video:''},{k:'content',l:'Contenu (texte, ou page HTML complète)',t:'area',v:f?f.content:''}],ok)}
+function delFolder(id){const ids=desc(id),top=fById(id),fs=S.folders.filter(f=>ids.includes(String(f.id))),fl=S.files.filter(f=>ids.includes(String(f.folderId)));
+S.folders=S.folders.filter(f=>!ids.includes(String(f.id)));S.files=S.files.filter(f=>!ids.includes(String(f.folderId)));if(cf&&ids.includes(String(cf)))cf=top.parentId||null;
+const t={id:uid(),type:'folder',title:top.name,date:Date.now(),top:String(id),folders:fs,files:fl};S.trash.push(t);save();renderExplorer();renderSide();toast('Dossier envoyé à la corbeille.',t.id)}
+function delFile(id){const f=flById(id);S.files=S.files.filter(x=>String(x.id)!==String(id));const t={id:uid(),type:'file',title:f.title,date:Date.now(),file:f};S.trash.push(t);save();renderExplorer();renderSide();toast('Fichier envoyé à la corbeille.',t.id)}
+function restore(tid){const i=S.trash.findIndex(t=>String(t.id)===String(tid));if(i<0)return;const t=S.trash[i];
+if(t.type==='folder'){const top=t.folders.find(f=>String(f.id)===t.top);if(top&&top.parentId&&!fById(top.parentId))top.parentId=null;S.folders.push(...t.folders);S.files.push(...t.files)}
+else{if(t.file.folderId&&!fById(t.file.folderId))t.file.folderId=null;S.files.push(t.file)}
+S.trash.splice(i,1);save();renderSide();view==='trash'?render():renderExplorer()}
+function openFile(id){const f=flById(id);if(!f)return;S.last=f.id;persist();const rd=$('#rd');rd.hidden=false;const html=/<!doctype html|<html/i.test(f.content);
+rd.innerHTML='<div class="h"><button class="g" data-a="close">⬅ Fermer</button><h3>'+escapeHtml(f.title)+'</h3><button data-a="done" data-id="'+escapeHtml(f.id)+'">✓ Marquer terminé</button></div>'+(f.video?'<div style="padding:.5rem 1rem"><a href="'+escapeHtml(f.video)+'" target="_blank" rel="noopener" style="color:var(--a)">📎 Ouvrir le lien</a></div>':'')+(html?'<iframe sandbox="allow-scripts allow-forms"></iframe>':'<div class="tx">'+escapeHtml(f.content||'(Fichier vide)')+'</div>');
+if(html){const ifr=rd.querySelector('iframe');ifr.srcdoc=f.content;window._cur=f}}
+addEventListener('message',e=>{const f=window._cur,ifr=$('#rd iframe');if(!f||!ifr||e.source!==ifr.contentWindow||!e.data)return;
+if(e.data.__cls==='set'){f.store=e.data.v;save()}else if(e.data.__cls==='get')e.source.postMessage({__cls:'data',v:f.store},'*')});
+const A={
+tog(){S.side=S.side?0:1;persist();renderSide()},backup,
+nav(id){view=id;render()},
+subj(id){subj=id;tab=SUBJ.find(x=>x.id===id).tabs[0];cf=null;view='subj';render()},
+tab(i){tab=SUBJ.find(x=>x.id===subj).tabs[+i];cf=null;render()},
+bc(id){cf=id||null;renderExplorer()},
+back(){const f=fById(cf);cf=f?f.parentId:null;renderExplorer()},
+nf(){ask('Nouveau dossier',[{k:'n',l:'Nom',v:''}],o=>{if(!o.n.trim())return;S.folders.push({id:uid(),subj,tab,parentId:cf,name:o.n.trim()});save();renderExplorer()})},
+nfi(){fileForm(null,addFile)},
+fmenu(id){const f=fById(id);menu(f.name,[['📁 Nouveau sous-dossier',()=>{cf=f.id;A.nf()}],['📄 Nouveau fichier ici',()=>{cf=f.id;renderExplorer();A.nfi()}],['✏️ Renommer',()=>ask('Renommer',[{k:'n',l:'Nom',v:f.name}],o=>{if(o.n.trim()){f.name=o.n.trim();save();renderExplorer()}})],['📦 Déplacer',()=>ask('Déplacer vers',[{k:'p',l:'Destination',t:'sel',o:moveTargets(desc(id)),v:f.parentId||''}],o=>{f.parentId=o.p||null;save();renderExplorer()})],['🗑️ Supprimer',()=>delFolder(id)]])},
+fimenu(id){const f=flById(id);menu(f.title,[['📝 Modifier le contenu',()=>fileForm(f,o=>{Object.assign(f,{title:o.title||f.title,cat:o.cat,video:o.video,content:o.content});save();renderExplorer()})],['✏️ Renommer',()=>ask('Renommer',[{k:'n',l:'Titre',v:f.title}],o=>{if(o.n.trim()){f.title=o.n.trim();save();renderExplorer()}})],['📦 Déplacer',()=>ask('Déplacer vers',[{k:'p',l:'Destination',t:'sel',o:moveTargets(),v:f.folderId||''}],o=>{f.folderId=o.p||null;save();renderExplorer()})],['🗑️ Supprimer',()=>delFile(id)]])},
+open:openFile,close(){$('#rd').hidden=true;window._cur=null;render()},
+done(id){const f=flById(id);if(!f)return;if(!f.done){f.done=true;addXp(20);if(!S.days.includes(today()))S.days.push(today());confetti()}else f.done=false;save();renderSide();$('#rd').hidden?(view==='subj'?renderExplorer():render()):toast('Cours marqué terminé ✓')},
+fav(id){const f=flById(id);f.fav=!f.fav;save();renderExplorer()},
+undo:restore,restore,
+purge(id){ask('Supprimer définitivement ?',[],()=>{S.trash=S.trash.filter(t=>String(t.id)!==String(id));save();render()})},
+empty(){ask('Vider la corbeille ?',[],()=>{S.trash=[];save();render()})},
+expj(){dl('mon-classeur-'+today()+'.json',JSON.stringify(S),'application/json')},
+impj(){$('#fi').click()},
+wipe(){ask('Effacer TOUTES les données ?',[],()=>{localStorage.removeItem(KEY);S=defaults();save();applyTheme();view='dash';render()})}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.id,t)});
+document.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-ctx]');if(!t)return;e.preventDefault();const id=t.dataset.id||t.dataset.a&&t.dataset.id;A[t.dataset.ctx](t.dataset.id)});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();if(q){if(view!=='search')prev=view;view='search'}else view=prev;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rd').hidden)A.close()});
+/* ===== Extensions ===== */
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'.opt{display:block;width:100%;text-align:left;margin:.3rem 0;background:var(--card);color:var(--text);border:1px solid var(--line)}.opt.good{border-color:#3fb950;animation:bn .4s}.opt.bad{border-color:#f85149;animation:sk .4s}@keyframes bn{50%{transform:scale(1.04)}}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.fc{perspective:900px}.fi{transition:transform .5s;transform-style:preserve-3d;position:relative;height:200px;cursor:pointer}.fi.f{transform:rotateY(180deg)}.fi div{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;padding:1rem;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:1.2rem;text-align:center}.fi .bk{transform:rotateY(180deg)}.big{font:600 4rem Georgia,serif}.beat{animation:fl 1s infinite}pre.con{background:#0b0d12;color:#cfe;padding:1rem;border-radius:10px;overflow:auto;min-height:80px}'}));
+const h=escapeHtml,V={},fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+S.qs=S.qs||[{q:'Combien vaut 2+2 en binaire ?',o:['10','100','11','101'],c:1,e:'2+2=4, soit 100 en binaire.'},{q:'Quelle boucle s’exécute toujours au moins une fois ?',o:['for','while','do…while','foreach'],c:2,e:'do…while teste la condition après le corps de la boucle.'},{q:'Que signifie CPU ?',o:['Central Processing Unit','Computer Personal Unit','Core Power Unit','Central Program Utility'],c:0,e:'CPU = Central Processing Unit, le processeur.'}];
+S.errs=S.errs||[];S.cards=S.cards||[];S.grades=S.grades||[];S.exams=S.exams||[];S.aud=S.aud||[];S.fo=S.fo||{w:25,b:5,s:0,g:30,m:{}};
+const _R=render;render=function(){const v=$('#v');if(V[view]){renderSide();v.innerHTML='';V[view](v)}else _R()};
+const go=(id,x)=>{(x||{}).id=id};
+/* Quiz */
+let Q=null;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+V.quiz=v=>{if(!Q){v.innerHTML='<h2>Quiz & entraînement</h2><div class="card">'+S.qs.length+' question(s)<br><br><button data-a="qgo">Démarrer</button> <button class="g" data-a="qex">Examen blanc (sans explication, note ajoutée aux moyennes)</button> <button class="g" data-a="qadd">+ Ma question</button></div>';return}
+if(Q.fin){v.innerHTML='<h2>Terminé</h2><div class="card"><div class="big">'+Q.sc+' / '+Q.l.length+'</div>'+(Q.exam?'<p>Note : '+(Q.sc/Q.l.length*20).toFixed(1)+' / 20 ajoutée à tes moyennes. Durée : '+fmt(Math.round((Date.now()-Q.t0)/1000))+'.</p>':'')+'<button data-a="qgo">Rejouer</button> <button class="g" data-a="qq">Quitter</button></div>';return}
+const q=Q.l[Q.i];v.innerHTML='<div class="bar"><i style="width:'+Q.i/Q.l.length*100+'%"></i></div><h3>'+(Q.exam?'Examen blanc · ':'')+'Question '+(Q.i+1)+' / '+Q.l.length+'</h3><div class="card"><b>'+h(q.q)+'</b>'+q.o.map((o,i)=>'<button class="opt'+(Q.a!=null&&!Q.exam?(i==q.c?' good':i==Q.a?' bad':''):(Q.a==i?' good':''))+'" data-a="qa" data-id="'+i+'">'+h(o)+'</button>').join('')+(Q.a!=null&&!Q.exam?'<p>'+h(q.e)+'</p>':'')+(Q.a!=null?'<button data-a="qn">Suivant</button>':'')+'</div>'};
+/* Cartes */
+let ci=0,fl=0;
+V.cards=v=>{const L=S.cards,c=L[ci],due=L.filter(x=>x.due<=today()).length;v.innerHTML='<h2>Cartes mémoire</h2><p class="muted">'+L.length+' carte(s) · '+due+' à réviser aujourd’hui (rappel à J+1, J+3, J+7). Espace = retourner.</p>'+(c?'<div class="fc"><div class="fi'+(fl?' f':'')+'" data-a="flip"><div>'+h(c.q)+'</div><div class="bk">'+h(c.a)+'</div></div></div><div class="tb"><button class="g" data-a="cp">⬅</button><button class="g" data-a="cr">❌ Raté</button><button class="g" data-a="cs">✅ Su</button><button class="g" data-a="cn">➡</button><button class="g" data-a="cm">🔀</button><button class="g" data-a="cd">🗑️</button></div>':'<p class="empty">Aucune carte. Crée ta première ci-dessous.</p>')+'<div class="card"><input id="cq" placeholder="Question"><br><br><input id="ca" placeholder="Réponse"><br><br><button data-a="cc">Ajouter (+2 XP)</button></div>'};
+const iv=[1,3,7];
+/* Erreurs */
+V.errs=v=>{v.innerHTML='<h2>Journal d’erreurs</h2>'+(S.errs.length?S.errs.map(e=>'<div class="card"><b>'+h(e.q)+'</b><p>✅ '+h(e.good)+'</p><p class="muted">'+h(e.e||'')+'</p><button data-a="eok" data-id="'+e.id+'">J’ai compris</button></div>').join(''):'<p class="empty">Aucune erreur. Les mauvaises réponses de quiz arrivent ici automatiquement.</p>')};
+/* Concentration */
+let T={m:'w',l:S.fo.w*60,id:null};
+function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.08;o.frequency.value=660;o.start();o.stop(c.currentTime+.4)}catch(e){}}
+function fm(){const e=$('#tm');if(!e)return;e.textContent=fmt(T.l);const t=(T.m==='w'?S.fo.w:S.fo.b)*60;$('#tb').style.width=(100-T.l/t*100)+'%'}
+function tick(){T.l--;if(T.l<=0){beep();if(T.m==='w'){S.fo.s++;S.fo.m[today()]=(S.fo.m[today()]||0)+S.fo.w;addXp(15);if(!S.days.includes(today()))S.days.push(today());confetti();save();renderSide()}T.m=T.m==='w'?'b':'w';T.l=(T.m==='w'?S.fo.w:S.fo.b)*60;if(view==='focus')render()}fm()}
+V.focus=v=>{const m=S.fo.m[today()]||0;v.innerHTML='<h2>Concentration</h2><div class="card" style="text-align:center"><div>'+(T.m==='w'?'Travail':'Pause')+' · Session '+(S.fo.s%4+1)+' / 4</div><div class="big'+(T.id?' beat':'')+'" id="tm">'+fmt(T.l)+'</div><div class="bar"><i id="tb"></i></div><br><button data-a="fst">'+(T.id?'Pause':'Démarrer')+'</button> <button class="g" data-a="frs">Réinitialiser</button></div><div class="card"><label>Travail (min)<input id="fw" type="number" min="1" value="'+S.fo.w+'"></label><label>Pause (min)<input id="fb" type="number" min="1" value="'+S.fo.b+'"></label><label>Objectif du jour (min)<input id="fg" type="number" min="1" value="'+S.fo.g+'"></label>Aujourd’hui : '+m+' / '+S.fo.g+' min<div class="bar"><i style="width:'+Math.min(100,m/S.fo.g*100)+'%"></i></div></div>';
+['fw','fb','fg'].forEach(k=>$('#'+k).onchange=e=>{S.fo[k[1]]=Math.max(1,+e.target.value||1);if(!T.id){T.l=(T.m==='w'?S.fo.w:S.fo.b)*60}save();render()});fm()};
+/* Notes */
+V.grades=v=>{let sw=0,sc=0;S.grades.forEach(g=>{sw+=g.c;sc+=g.v*g.c});v.innerHTML='<h2>Notes & moyennes</h2><div class="card"><div class="big">'+(sw?(sc/sw).toFixed(2):'—')+'</div><small class="muted">moyenne pondérée /20</small><br><button data-a="gadd">+ Note</button></div>'+S.grades.map(g=>'<div class="it"><div class="t"><b>'+g.v+' / 20</b> · '+h(g.s)+'<small>'+h(g.t)+' · coef. '+g.c+'</small></div><button class="g" data-a="gdel" data-id="'+g.id+'">🗑️</button></div>').join('')};
+/* Examens */
+V.exams=v=>{const L=[...S.exams].sort((a,b)=>a.d<b.d?-1:1),rem=S.files.filter(f=>!f.done).length;v.innerHTML='<h2>Planning examens</h2><button data-a="xadd">+ Examen</button>'+L.map(x=>{const j=Math.ceil((new Date(x.d+'T00:00')-new Date(today()+'T00:00'))/864e5);return'<div class="it"><div class="t"><b>'+h(x.n)+'</b><small>'+h(x.d)+(j>=0?' · ~'+Math.ceil(rem/Math.max(1,j))+' bloc(s) à terminer par jour':'')+'</small></div><span class="bd">J'+(j>=0?'-':'+')+Math.abs(j)+'</span><button class="g" data-a="xdel" data-id="'+x.id+'">🗑️</button></div>'}).join('')};
+/* Créer / Importer */
+V.gen=v=>{v.innerHTML='<h2>Créer avec IA</h2><div class="card"><label>Sujet<input id="gs" placeholder="ex. Boucles en Python"></label><label>Support<select id="gt"><option>fiche de révision</option><option>QCM de 10 questions</option><option>page HTML interactive complète et autonome</option><option>cartes mémoire (question / réponse)</option></select></label><label>Niveau<input id="gn" value="L1 Informatique"></label><button data-a="gg">Générer le prompt</button></div><textarea id="go" rows="8" placeholder="Le prompt apparaît ici"></textarea><br><br><button data-a="gc">Copier</button>'};
+V.imp=v=>{v.innerHTML='<h2>Importer un module IA</h2><div class="card"><p class="muted">Colle une page HTML complète : elle devient un fichier de la matière choisie.</p><button data-a="imadd">Importer un module</button></div>'};
+/* Python */
+V.py=v=>{v.innerHTML='<h2>Labo Python</h2><div class="card"><select id="pe"><option value="print(2+2)">Addition</option><option value="for i in range(5):\n    print(i*i)">Boucle</option><option value="def fact(n):\n    return 1 if n<2 else n*fact(n-1)\nprint(fact(10))">Fonction</option></select><br><br><textarea id="pc" rows="8" style="font-family:monospace">print(2+2)</textarea><br><br><button data-a="pr">▶ Exécuter</button></div><pre class="con" id="po"></pre>';$('#pe').onchange=e=>$('#pc').value=e.target.value};
+const PB='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+async function runPy(){const o=$('#po');o.textContent='Chargement de Python (30 s la première fois, internet requis)…';try{if(!window._py){await new Promise((r,j)=>{const s=document.createElement('script');s.src=PB+'pyodide.js';s.onload=r;s.onerror=j;document.head.appendChild(s)});window._py=await loadPyodide({indexURL:PB})}
+window._py.globals.set('SRC_CODE',$('#pc').value);o.textContent=(await window._py.runPythonAsync('import io,sys,traceback\n_b=io.StringIO()\n_o,_e=sys.stdout,sys.stderr\nsys.stdout=sys.stderr=_b\ntry:\n    exec(SRC_CODE,{})\nexcept Exception:\n    traceback.print_exc()\nsys.stdout,sys.stderr=_o,_e\n_b.getvalue()'))||'(aucune sortie)'}catch(e){o.textContent='Impossible de charger Python. Vérifie ta connexion internet.\n'+e}}
+/* Audio */
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('cls',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=j});
+const ip=async(m,k,v)=>{const d=await idb();return new Promise((r,j)=>{const s=d.transaction('a',m==='get'||m==='keys'?'readonly':'readwrite').objectStore('a'),q=m==='put'?s.put(v,k):m==='get'?s.get(k):m==='keys'?s.getAllKeys():s.delete(k);q.onsuccess=()=>r(q.result);q.onerror=j})};
+ip('keys').then(ks=>ks.forEach(k=>{if(!S.aud.some(a=>a.id===k)&&!S.trash.some(t=>t.s&&t.s.id===k))ip('del',k)})).catch(()=>{});
+let R={txt:'',el:0,sj:'UE11',ti:'',msg:'',cur:null,url:null};
+const rsess=()=>S.aud.find(x=>x.id===R.cur);
+function srec(){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){R.msg='Transcription non supportée par ce navigateur : l’audio est quand même enregistré.';return}
+const r=R.sr=new C();r.lang='fr-FR';r.continuous=true;r.interimResults=true;
+r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)R.txt+=t+' ';else it+=t}const x=$('#rx'),y=$('#ri');if(x)x.value=R.txt;if(y)y.textContent=it};
+r.onerror=e=>{const m={'not-allowed':'Micro refusé pour la transcription.','service-not-allowed':'Service de transcription non autorisé.','network':'Transcription indisponible (réseau).','audio-capture':'Aucun micro détecté.'}[e.error];if(m){R.msg=m+' L’audio continue d’être enregistré.';R.noSr=1;const z=$('#rm');if(z)z.textContent=R.msg}};
+r.onend=()=>{if(R.on&&!R.paused&&!R.noSr)try{r.start()}catch(e){}};try{r.start()}catch(e){}}
+async function saveSess(blob,dur){const id=uid();try{await ip('put',id,blob)}catch(e){toast('Audio non enregistré (IndexedDB indisponible).')}S.aud.unshift({id,subj:R.sj,title:R.ti||'Séance du '+today(),text:R.txt,date:Date.now(),dur});save();R.cur=id;R.url=URL.createObjectURL(blob);render()}
+V.aud=v=>{v.innerHTML='<h2>Studio Audio & Cours</h2><div class="card"><label>Matière<select id="asj">'+SUBJ.map(s=>'<option value="'+s.id+'"'+(s.id===R.sj?' selected':'')+'>'+s.id+' — '+h(s.name)+'</option>').join('')+'</select></label><label>Titre de la séance<input id="ati" value="'+h(R.ti)+'"></label><div class="tb">'+(R.on?'<button data-a="apz">'+(R.paused?'Reprendre':'Pause')+'</button><button data-a="afin">Terminer</button>':'<button data-a="ast">Démarrer</button><button class="g" data-a="aimp">Importer un audio</button>')+'<input id="aif" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" hidden><b id="rt">'+fmt(R.el)+'</b></div><p class="muted" id="rm">'+h(R.msg)+'</p>'+(R.url?'<audio controls src="'+R.url+'" style="width:100%"></audio>':'')+'<textarea id="rx" rows="8" placeholder="Transcription (modifiable)">'+h(R.txt)+'</textarea><small class="muted" id="ri"></small><div class="tb"><button data-a="aac">💾 Enregistrer dans mon classeur</button><button class="g" data-a="aap">✨ Copier avec Prompt IA</button><button class="g" data-a="aan">➕ Nouvelle séance</button></div></div><h3>Historique</h3>'+(S.aud.length?S.aud.map(s=>'<div class="it"><div class="t"><b>'+h(s.title)+'</b><small>'+h(s.subj)+' · '+new Date(s.date).toLocaleString('fr-FR')+' · '+fmt(s.dur||0)+'</small></div><button data-a="aro" data-id="'+s.id+'">▶ Rouvrir</button><button class="g" data-a="acp" data-id="'+s.id+'">📋</button><button class="g" data-a="adl" data-id="'+s.id+'">⬇ Audio</button><button class="g" data-a="adel" data-id="'+s.id+'">🗑️</button></div>').join(''):'<p class="empty">Aucune séance enregistrée.</p>');
+$('#asj').onchange=e=>R.sj=e.target.value;$('#ati').oninput=e=>R.ti=e.target.value;
+$('#rx').oninput=e=>{R.txt=e.target.value;const s=rsess();if(s){s.text=R.txt;persist()}};
+$('#aif').onchange=e=>{const f=e.target.files[0];if(!f)return;const a=new Audio(URL.createObjectURL(f));a.onloadedmetadata=()=>saveSess(f,Math.round(a.duration)||0);a.onerror=()=>saveSess(f,0)}};
+const oldRs=A.restore;A.restore=A.undo=function(tid){const t=S.trash.find(x=>String(x.id)===String(tid));if(t&&t.type==='audio'){S.aud.unshift(t.s);S.trash=S.trash.filter(x=>x!==t);save();renderSide();render()}else oldRs(tid)};
+const gk=k=>S.qs&&k;
+Object.assign(A,{
+qgo(){Q={l:shuf(S.qs),i:0,sc:0,a:null,t0:Date.now()};render()},qex(){A.qgo();Q.exam=1;render()},qq(){Q=null;render()},
+qa(i){if(Q.a!=null)return;Q.a=+i;const q=Q.l[Q.i];if(Q.a==q.c){Q.sc++;addXp(5)}else S.errs.push({id:uid(),q:q.q,good:q.o[q.c],e:q.e,date:Date.now()});save();render()},
+qn(){Q.i++;Q.a=null;if(Q.i>=Q.l.length){Q.fin=1;if(Q.sc===Q.l.length){addXp(30);confetti()}if(Q.exam)S.grades.push({id:uid(),v:+(Q.sc/Q.l.length*20).toFixed(1),s:'Examen blanc',t:'CT',c:1});if(!S.days.includes(today()))S.days.push(today());save()}render()},
+qadd(){ask('Nouvelle question',[{k:'q',l:'Question',v:''},{k:'o0',l:'Choix 1',v:''},{k:'o1',l:'Choix 2',v:''},{k:'o2',l:'Choix 3',v:''},{k:'o3',l:'Choix 4',v:''},{k:'c',l:'Bonne réponse',t:'sel',o:[[0,'Choix 1'],[1,'Choix 2'],[2,'Choix 3'],[3,'Choix 4']],v:0},{k:'e',l:'Explication',v:''}],o=>{if(!o.q.trim())return;S.qs.push({q:o.q,o:[o.o0,o.o1,o.o2,o.o3],c:+o.c,e:o.e});save();toast('Question ajoutée.')})},
+eok(id){S.errs=S.errs.filter(e=>e.id!==id);save();render()},
+flip(){fl=fl?0:1;render()},cn(){ci=(ci+1)%Math.max(1,S.cards.length);fl=0;render()},cp(){ci=(ci-1+S.cards.length)%Math.max(1,S.cards.length);fl=0;render()},cm(){S.cards=shuf(S.cards);ci=0;fl=0;save();render()},
+cd(){S.cards.splice(ci,1);ci=0;fl=0;save();render()},
+cs(){const c=S.cards[ci];c.box=Math.min(3,(c.box||1)+1);const d=new Date();d.setDate(d.getDate()+iv[c.box-1]);c.due=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save();A.cn()},
+cr(){const c=S.cards[ci];c.box=1;c.due=today();save();A.cn()},
+cc(){const q=$('#cq').value.trim(),a=$('#ca').value.trim();if(!q||!a)return;S.cards.push({id:uid(),q,a,box:1,due:today()});addXp(2);save();render()},
+fst(){if(T.id){clearInterval(T.id);T.id=null}else T.id=setInterval(tick,1000);render()},frs(){clearInterval(T.id);T.id=null;T.m='w';T.l=S.fo.w*60;render()},
+gadd(){ask('Nouvelle note',[{k:'v',l:'Note /20',v:''},{k:'s',l:'Matière',t:'sel',o:SUBJ.map(s=>[s.id,s.id+' — '+s.name]),v:'UE11'},{k:'t',l:'Type',t:'sel',o:['CC','CT','TD','Autre'].map(x=>[x,x]),v:'CC'},{k:'c',l:'Coefficient',v:'1'}],o=>{const v=parseFloat(String(o.v).replace(',','.'));if(isNaN(v)||v<0||v>20)return toast('Note invalide (0 à 20).');S.grades.push({id:uid(),v,s:o.s,t:o.t,c:parseFloat(o.c)||1});save();render()})},
+gdel(id){S.grades=S.grades.filter(g=>g.id!==id);save();render()},
+xadd(){ask('Nouvel examen',[{k:'n',l:'Nom',v:''},{k:'d',l:'Date (AAAA-MM-JJ)',v:today()}],o=>{if(!o.n.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(o.d))return toast('Nom ou date invalide.');S.exams.push({id:uid(),n:o.n.trim(),d:o.d});save();render()})},
+xdel(id){S.exams=S.exams.filter(x=>x.id!==id);save();render()},
+gg(){$('#go').value='Agis comme un professeur d’université. Crée une '+$('#gt').value+' sur le sujet « '+$('#gs').value+' », niveau '+$('#gn').value+', en français, claire et progressive, avec des exemples.'+($('#gt').value.includes('HTML')?' Rends une seule page HTML complète, autonome (CSS et JS inclus), sans dépendance externe.':'')},
+gc(){navigator.clipboard.writeText($('#go').value).then(()=>toast('Copié ✓'))},
+imadd(){ask('Importer un module',[{k:'t',l:'Titre',v:''},{k:'s',l:'Matière',t:'sel',o:SUBJ.map(s=>[s.id,s.id+' — '+s.name]),v:'E11'},{k:'k',l:'Catégorie',t:'sel',o:CATS.map(c=>[c,c]),v:'Cours'},{k:'h',l:'HTML complet',t:'area',v:''}],o=>{if(!o.h.trim())return;S.files.push({id:uid(),subj:o.s,tab:'Cours',folderId:null,title:o.t||'Module IA',cat:o.k,video:'',content:o.h,date:Date.now(),done:false,fav:false});save();toast('Module ajouté dans '+o.s+' › Cours.')})},
+pr:runPy,
+ast:async()=>{try{R.st=await navigator.mediaDevices.getUserMedia({audio:true});R.ch=[];R.rec=new MediaRecorder(R.st);R.rec.ondataavailable=e=>e.data.size&&R.ch.push(e.data);R.rec.start(1000);R.on=1;R.paused=0;R.el=0;R.cur=null;R.url=null;R.txt='';R.msg='';R.noSr=0;R.iv=setInterval(()=>{if(!R.paused)R.el++;const e=$('#rt');if(e)e.textContent=fmt(R.el)},1000);srec()}catch(e){R.msg='Micro inaccessible : autorise le micro dans le navigateur.'}render()},
+apz(){if(R.paused){R.rec.resume();R.paused=0;srec()}else{R.rec.pause();R.paused=1;try{R.sr&&R.sr.stop()}catch(e){}}render()},
+afin(){R.on=0;clearInterval(R.iv);try{R.sr&&R.sr.stop()}catch(e){}R.rec.onstop=()=>{R.st.getTracks().forEach(t=>t.stop());saveSess(new Blob(R.ch,{type:R.rec.mimeType||'audio/webm'}),R.el)};R.rec.stop()},
+aimp(){$('#aif').click()},
+aan(){if(R.on)return toast('Termine d’abord la séance en cours.');R={txt:'',el:0,sj:R.sj,ti:'',msg:'',cur:null,url:null};render()},
+async aro(id){const s=S.aud.find(x=>x.id===id);R.cur=id;R.txt=s.text;R.ti=s.title;R.sj=s.subj;R.el=s.dur||0;let b=null;try{b=await ip('get',id)}catch(e){}R.url=b?URL.createObjectURL(b):null;R.msg=b?'':'Audio introuvable sur cet appareil.';render()},
+acp(id){navigator.clipboard.writeText(S.aud.find(x=>x.id===id).text).then(()=>toast('Texte copié ✓'))},
+async adl(id){const b=await ip('get',id).catch(()=>null);b?dl((S.aud.find(x=>x.id===id).title||'audio')+'.webm',b,b.type):toast('Audio introuvable sur cet appareil.')},
+adel(id){const s=S.aud.find(x=>x.id===id),t={id:uid(),type:'audio',title:s.title,date:Date.now(),s};S.aud=S.aud.filter(x=>x.id!==id);if(R.cur===id){R.cur=null;R.url=null}S.trash.push(t);save();renderSide();render();toast('Séance envoyée à la corbeille.',t.id)},
+aac(){const s=rsess();if(!s)return toast('Termine ou rouvre une séance d’abord.');let f=s.fid&&flById(s.fid);if(f){f.title=s.title;f.content=s.text}else{f={id:uid(),subj:s.subj,tab:'Cours',folderId:null,title:s.title,cat:'Cours',video:'',content:s.text,date:Date.now(),done:false,fav:false};S.files.push(f);s.fid=f.id}save();toast('Fiche enregistrée dans '+s.subj+' › Cours.')},
+aap(){navigator.clipboard.writeText('Agis comme un professeur d’université en L1 Informatique. Matière : '+R.sj+'. Titre : '+R.ti+'. Voici la transcription du cours :\n'+R.txt+'\n\nFais-en une fiche de révision structurée, avec définitions, exemples et 5 questions de QCM.').then(()=>toast('Prompt copié ✓'))}
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&view==='cards'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();A.flip()}});
+/* ===== Extensions 2 ===== */
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'.fz aside,.fz .top,.fz #pg{display:none}.fz #app{grid-template-columns:1fr;padding-bottom:0}.hm{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;gap:3px;margin-top:.5rem;overflow-x:auto}.hm i{display:block;width:12px;height:12px;border-radius:3px;background:var(--a)}@media print{body>*:not(#rd){display:none!important}#rd{position:static}#rd .h button{display:none}}'}));
+const ov=(t,o)=>(Object.assign(t.v,o),t),ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+THEMES.push(
+ov(mk('noir-profond','Noir profond',230,'d'),{'--bg':'hsl(0 0% 3%)','--card':'hsl(0 0% 7%)','--side':'hsl(0 0% 2%)','--line':'hsl(0 0% 15%)'}),mk('bleu-marine','Bleu marine',220,'d',-5),mk('bordeaux-sombre','Bordeaux sombre',345,'d'),
+ov(mk('gris-anthracite','Gris anthracite',210,'d'),{'--bg':'hsl(210 6% 14%)','--card':'hsl(210 6% 18%)','--side':'hsl(210 6% 11%)','--line':'hsl(210 6% 26%)'}),mk('hacker','Hacker',130,'d'),
+ov(mk('matrix','Matrix',120,'d'),{'--bg':'hsl(120 40% 4%)','--text':'hsl(120 80% 70%)','--muted':'hsl(120 40% 45%)'}),
+ov(mk('matrix-ameliore','Matrix amélioré',140,'d',-10),{'--bg':'hsl(140 50% 3%)','--card':'hsl(140 40% 7%)','--text':'hsl(140 85% 75%)','--muted':'hsl(140 40% 50%)'}),
+mk('bleu-electrique','Bleu électrique',215,'c'),mk('turquoise','Turquoise',175,'c'),mk('cyan','Cyan',190,'c'),mk('violet','Violet',275,'c'),mk('violet-lavande','Violet lavande',260,'c',-10),mk('violet-neon','Violet néon',285,'c',20),mk('rose-poudre','Rose poudre',345,'c',-10),mk('rouge-rubis','Rouge rubis',350,'c'),mk('rouge-cerise','Rouge cerise',5,'c'),mk('jaune-dore','Jaune doré',45,'c'),mk('vert-emeraude','Vert émeraude',145,'c'),mk('vert-menthe','Vert menthe',165,'c',10),
+mk('bleu-ciel','Bleu ciel',200,'p'),mk('rose-pastel','Rose pastel',340,'p'),mk('peche','Pêche',20,'p'),mk('beige','Beige',35,'p'),mk('sable','Sable',45,'p',-5),mk('lilas','Lilas',285,'p'),mk('arc-en-ciel-pastel','Arc-en-ciel pastel',320,'p',60),
+mk('galaxie','Galaxie',255,'d',30),mk('aurore-boreale','Aurore boréale',165,'d',50),mk('nebuleuse','Nébuleuse',290,'d',-20),mk('ocean-profond','Océan profond',205,'d',-10),mk('coucher-de-soleil','Coucher de soleil',15,'d',20),mk('cyber-violet','Cyber violet',275,'d',25),mk('cyber-bleu','Cyber bleu',195,'d',20),mk('neon-night','Neon night',310,'d',-60),mk('synthwave','Synthwave',300,'d',40),mk('midnight-purple','Midnight purple',265,'d',-15));
+const pv=k=>{const t=THEMES.find(x=>x.k===k);if(t)for(const p in t.v)document.documentElement.style.setProperty(p,t.v[p])};
+const _vs=V.settings;
+V.settings=v=>{_R();v.insertAdjacentHTML('beforeend','<div class="card"><b>Aperçu au survol ('+THEMES.length+' thèmes)</b><br>'+THEMES.map(t=>'<button class="g" style="margin:.2rem" data-a="thm" data-id="'+t.k+'">'+h(t.n)+'</button>').join('')+'</div>');v.querySelectorAll('[data-a=thm]').forEach(b=>{b.onmouseenter=()=>pv(b.dataset.id);b.onmouseleave=applyTheme})};
+const last7=()=>{let m=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);m+=S.fo.m[ymd(d)]||0}return m};
+const nextExam=()=>[...S.exams].filter(x=>x.d>=today()).sort((a,b)=>a.d<b.d?-1:1)[0];
+const dleft=x=>Math.ceil((new Date(x.d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+V.dash=v=>{_R();const TT=['Débutant','Apprenti','Codeur','Initié','Confirmé','Expert','Maître du code'],st=S.qst||{ok:0,ko:0},tot=st.ok+st.ko,m=S.fo.m[today()]||0,nx=nextExam(),rem=S.files.filter(f=>!f.done).length,weak=SUBJ.map(s=>[s.id,S.files.filter(f=>f.subj===s.id&&f.done).length]).sort((a,b)=>a[1]-b[1])[0];
+let hm='';for(let i=83;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d),x=S.fo.m[k]||0;hm+='<i title="'+k+' : '+x+' min" style="opacity:'+(x?Math.min(1,.3+x/90):S.days.includes(k)?.25:.1)+'"></i>'}
+v.insertAdjacentHTML('beforeend','<div class="card"><b>Titre : '+TT[Math.min(TT.length-1,Math.floor((lvl()-1)/2))]+'</b><br>🎯 Objectif du jour : '+m+' / '+S.fo.g+' min<div class="bar" style="margin:.4rem 0"><i style="width:'+Math.min(100,m/S.fo.g*100)+'%"></i></div>'+(nx?'📅 Prochain examen : <b>'+h(nx.n)+'</b> (J-'+dleft(nx)+') · environ '+Math.ceil(rem/Math.max(1,dleft(nx)))+' bloc(s) à terminer par jour':'📅 Aucun examen planifié.')+'</div><div class="card"><b>Cette semaine</b><br>⏱️ '+last7()+' min de concentration · ✅ '+S.files.filter(f=>f.done).length+' cours terminés · 🎯 '+(tot?Math.round(st.ok/tot*100)+' % de bonnes réponses':'pas encore de quiz')+' · 🧭 Matière la plus négligée : '+weak[0]+'</div><div class="card"><b>Calendrier de révision</b> <small class="muted">(12 dernières semaines)</small><div class="hm">'+hm+'</div></div>')};
+const _vx=V.exams;
+V.exams=v=>{_vx(v);const nx=nextExam();if(!nx)return;const j=dleft(nx),per=Math.ceil(S.files.filter(f=>!f.done).length/Math.max(1,j));S.plan=S.plan||{};let o='<h3>Plan jusqu’à « '+h(nx.n)+' »</h3>';for(let i=0;i<Math.min(Math.max(j,1),21);i++){const d=new Date();d.setDate(d.getDate()+i);const k=nx.id+'_'+ymd(d);o+='<label style="display:flex;gap:.6rem;align-items:center"><input type="checkbox" style="width:auto" data-a="pk" data-id="'+k+'"'+(S.plan[k]?' checked':'')+'>'+d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+' — '+per+' bloc(s) de cours</label>'}v.insertAdjacentHTML('beforeend',o)};
+const _vf=V.focus;V.focus=v=>{_vf(v);v.insertAdjacentHTML('afterbegin','<button class="g" data-a="fz">⛶ Mode focus plein écran</button>')};
+const _qn=A.qn,_qa=A.qa,_op=A.open;
+A.qa=function(i){if(Q.a!=null)return;S.qst=S.qst||{ok:0,ko:0};Q.l[Q.i].c==+i?S.qst.ok++:S.qst.ko++;_qa(i)};
+A.qn=function(){_qn();if(Q&&Q.fin&&Q.sc===Q.l.length){S.perfect=1;save()}};
+A.open=function(id){_op(id);const hd=$('#rd .h');if(hd)hd.insertAdjacentHTML('beforeend','<button class="g" data-a="prt">🖨️ PDF</button>')};
+Object.assign(A,{
+thm(k){S.theme=k;applyTheme();save();render()},
+pk(id){S.plan[id]=!S.plan[id];save()},
+prt(){window.print()},
+fz(){const on=document.body.classList.toggle('fz');if(on){toast('Mode focus : appuie sur Échap pour revenir.');try{document.documentElement.requestFullscreen()}catch(e){}}else if(document.fullscreenElement)document.exitFullscreen()}});
+document.addEventListener('keydown',e=>{const t=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);if(e.key==='/'&&!t){e.preventDefault();$('#q').focus()}else if(!t&&e.key==='n'&&view==='subj')A.nfi();else if(e.key==='Escape'){if(document.body.classList.contains('fz'))A.fz();else if(view==='subj'&&cf&&$('#rd').hidden)A.back()}});
+setTimeout(()=>{if(S.saved>S.dl&&Date.now()-(S.dl||0)>6048e5)toast('Pense à sauvegarder ton classeur (💾) : dernière sauvegarde il y a plus d’une semaine.')},1500);
+applyTheme();render();updBtn();updProg();
+</script>
+</body>
+</html>
